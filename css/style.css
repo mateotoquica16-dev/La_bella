@@ -209,6 +209,43 @@ html[data-theme="night"] .Dibujo { color: #8ce2e7; }
 html[data-theme="night"] .volver-arriba { border-color: #9ce8ed; background: linear-gradient(145deg, #19a2b4, #096b90); box-shadow: 0 5px 0 #041b32, 0 0 22px #36c3d266; }
 @media (max-width: 600px) { .volver-arriba { right: 16px; bottom: 16px; width: 48px; height: 48px; } }
 
+.botones-portada {
+  display: flex; grid-column: 1 / -1; align-items: center; justify-content: center; gap: 10px;
+  width: fit-content; max-width: 100%; margin: 0 auto; padding: 12px 16px;
+  border: 4px ridge #c34555; border-radius: 22px;
+  background: linear-gradient(145deg, #fff7ee, #fce5e5);
+  box-shadow: 0 0 0 2px #e3b95f, 0 7px 18px #082d5530;
+}
+html[data-theme="night"] .botones-portada { border-color: #d34c61; background: linear-gradient(145deg, #173c52, #352e43); box-shadow: 0 0 0 2px #d7b866, 0 7px 18px #020d1b88; }
+
+/* Ajuste estrecho de la portada para que título y enlaces no salgan de pantalla. */
+@media (max-width: 600px) {
+  .navidad {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: calc(100% - 16px);
+    padding-inline: 12px;
+    align-content: start;
+    gap: 15px 6px;
+  }
+  .navidad::before { display: none; }
+  .navidad h1 {
+    width: 100%; max-width: 100%; padding-inline: 2px;
+    font-size: clamp(2rem, 9vw, 3.3rem); line-height: 1;
+    letter-spacing: 0; overflow-wrap: anywhere; text-wrap: balance;
+    transform: none;
+  }
+  .botones-portada {
+    display: grid; grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px; width: 100%; padding: 13px 9px;
+    border: 4px ridge #c34555; border-radius: 20px;
+    background: linear-gradient(145deg, #fff7ee, #fce5e5);
+    box-shadow: 0 0 0 2px #e3b95f, 0 7px 18px #082d5530;
+  }
+  .botones-portada > button { width: 100%; min-width: 0; margin: 0; }
+  .navidad button a { padding: 8px 4px; font-size: clamp(.76rem, 3.7vw, .98rem); white-space: nowrap; }
+  .navidad img { margin: 3px auto 0; height: min(31vh, 220px); max-height: 31vh; }
+}
+
 /* Prioridad visual: océano y ballenas; Navidad y Snoopy como detalles. */
 :root {
   --navy: #082d55;
