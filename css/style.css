@@ -1,0 +1,298 @@
+/* La bella: Navidad, océano y una pizca de Snoopy */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=DM+Serif+Display:ital@0;1&family=Kalam:wght@400;700&display=swap');
+
+:root {
+  --navy: #102b4e;
+  --ocean: #176b87;
+  --ice: #dff5f5;
+  --cream: #fff8e9;
+  --red: #bd3342;
+  --green: #17634e;
+  --gold: #e3b95f;
+  --ink: #18324a;
+  --shadow: 0 14px 34px #102b4e1c;
+}
+* { box-sizing: border-box; }
+html { min-height: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink); font-family: 'Baloo 2', 'Trebuchet MS', sans-serif;
+  background: radial-gradient(ellipse at 10% 5%, #e5f8f8 0, transparent 34%),
+              radial-gradient(ellipse at 95% 15%, #fff0d2 0, transparent 28%),
+              linear-gradient(160deg, #f6fbfa, #eef5f8 55%, #fff8ec);
+}
+img { max-width: 100%; }
+a { color: inherit; }
+
+/* Navegación compartida */
+.navegador {
+  position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; width: min(1180px, calc(100% - 36px)); margin: 14px auto 0; padding: 9px 18px;
+  border: 1px solid #ffffffd9; border-radius: 22px; background: #fffdf4e8; box-shadow: 0 7px 24px #102b4e12;
+  backdrop-filter: blur(12px);
+}
+.logo { display: grid; place-items: center; width: 43px; height: 43px; flex: 0 0 43px; border-radius: 50%; background: var(--red); color: white; font-weight: 800; box-shadow: 0 3px 0 #812532; }
+.logo a, .navegador a { text-decoration: none; }
+.navegador ul { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.navegador li a { display: block; padding: 8px 14px; border-radius: 999px; font-weight: 700; transition: .2s ease; }
+.navegador li a:hover { color: white; background: var(--ocean); transform: translateY(-2px); }
+
+/* Portada: composición en una sola pantalla */
+body:has(.navidad) { min-height: 100svh; overflow-x: hidden; }
+.navidad {
+  position: relative; isolation: isolate; display: flex; min-height: min(790px, calc(100svh - 84px));
+  flex-direction: column; align-items: center; justify-content: center; gap: clamp(15px, 3vh, 30px);
+  width: min(1220px, calc(100% - 30px)); margin: 8px auto 0; padding: 28px 20px 34px; text-align: center;
+}
+.navidad::before { content: ''; position: absolute; z-index: -1; inset: 5% 4% 3%; border: 1px solid #ffffffb0; border-radius: 48% 48% 34px 34px; background: linear-gradient(180deg, #ffffff8c, #dff6f2a1); box-shadow: var(--shadow); }
+.navidad h1 {
+  max-width: 100%; margin: 0; color: var(--red); font-size: clamp(3rem, 8vw, 7rem); font-weight: 800; line-height: .95;
+  letter-spacing: .015em; text-shadow: 0 4px 0 #f5d783, 0 8px 0 #17634e35, 0 14px 25px #102b4e21;
+  transform: rotate(-2deg); -webkit-text-stroke: 1px #fff9e9;
+}
+.navidad h1::first-line { color: var(--red); }
+.navidad button { position: relative; z-index: 2; min-width: 132px; margin: 0 5px; padding: 0; overflow: hidden; border: 0; border-radius: 999px; background: var(--green); box-shadow: 0 5px 0 #0d4438, 0 10px 18px #102b4e24; transition: .2s ease; }
+.navidad button:nth-of-type(2) { background: var(--ocean); box-shadow: 0 5px 0 #124b62, 0 10px 18px #102b4e24; }
+.navidad button:nth-of-type(3) { background: var(--red); box-shadow: 0 5px 0 #812532, 0 10px 18px #102b4e24; }
+.navidad button:hover { transform: translateY(-4px) rotate(-2deg); filter: brightness(1.08); }
+.navidad button a { display: block; padding: 11px 20px; color: white; font: 700 1.1rem 'Baloo 2', sans-serif; text-decoration: none; }
+.navidad img { position: absolute; right: clamp(2px, 8vw, 100px); bottom: 4%; width: clamp(105px, 18vw, 210px); max-height: 27%; object-fit: contain; border-radius: 22px; filter: drop-shadow(0 12px 10px #102b4e20); transform: rotate(5deg); }
+
+/* Galería de retratos con marcos de museo */
+body:has(.principal) { padding-bottom: 48px; }
+.principal { display: grid; grid-template-columns: 1.3fr .7fr; align-items: center; gap: 30px; width: min(1120px, calc(100% - 36px)); margin: 34px auto 24px; padding: clamp(22px, 4vw, 48px); border: 1px solid white; border-radius: 30px; background: linear-gradient(125deg, #fffdf4, #e1f5f6); box-shadow: var(--shadow); }
+.prin-contenido h1 { margin: 0 0 12px; color: var(--navy); font-size: clamp(2.2rem, 5vw, 4.2rem); line-height: 1.02; }
+.contenido { display: inline-block; color: var(--red); font-size: 1.3rem; font-weight: 800; }
+.prin-contenido p { margin: 4px 0 20px; font-size: 1.1rem; }
+.boton { display: inline-block; padding: 11px 22px; border-radius: 999px; background: var(--green); color: white; box-shadow: 0 4px 0 #0c4437; font-weight: 800; text-decoration: none; transition: .2s; }
+.boton:hover { transform: translateY(-3px); background: var(--red); }
+.img-per { justify-self: center; width: min(100%, 300px); padding: 9px; border: 8px solid #fff; outline: 2px solid var(--gold); border-radius: 48% 48% 20px 20px; background: #d8eff1; box-shadow: var(--shadow); transform: rotate(2deg); }
+.img-per img { display: block; width: 100%; height: 300px; object-fit: cover; border-radius: inherit; }
+.img-per a { font-size: 0; }
+body:has(.principal) > h2, body:has(.principal) h2 { margin: 26px auto 4px; width: min(1120px, calc(100% - 36px)); color: var(--navy); font-size: clamp(1.4rem, 3vw, 2rem); text-align: center; }
+.catalogo-1 { display: block; grid-column: 1 / -1; margin: 0 0 4px; color: var(--ocean); font-weight: 700; text-align: center; }
+.catalogo { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; width: min(1180px, calc(100% - 36px)); margin: 14px auto; }
+.tarjeta-foto { padding: 8px; border: 1px solid #e3c879; border-radius: 15px; background: #fffdf6; box-shadow: 0 5px 14px #102b4e12; transition: transform .22s, box-shadow .22s, border-color .22s; }
+.tarjeta-foto:hover { z-index: 1; transform: translateY(-7px) scale(1.035); border-color: #e9bd43; box-shadow: 0 0 0 3px #f5dc8a, 0 0 25px #f3c74499, 0 16px 26px #102b4e25; }
+.tarjeta-foto img { display: block; width: 100%; aspect-ratio: 1 / 1.13; border-radius: 9px; object-fit: cover; }
+
+/* Álbum de ballenas: tarjetas inspiradas en cartas coleccionables */
+.encabezado { width: min(1160px, calc(100% - 36px)); margin: 28px auto 16px; padding: 30px clamp(18px, 4vw, 48px); border: 1px solid white; border-radius: 26px; background: linear-gradient(130deg, #e4f8f6, #fff9e9); box-shadow: var(--shadow); text-align: center; }
+.encabezado h1 { margin: 0 0 8px; color: var(--navy); font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1; }
+.encabezado p { max-width: 900px; margin: 12px auto 20px; font-size: 1rem; line-height: 1.55; }
+.imagenCentral { display: block; width: min(100%, 900px); height: 180px; margin-inline: auto; border: 6px solid white; border-radius: 18px; object-fit: cover; box-shadow: 0 0 0 2px var(--gold), var(--shadow); }
+.Dibujo { display: block; width: fit-content; margin: 8px auto 0; color: #176b87; font-size: .95rem; font-style: italic; font-weight: 700; }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 22px; width: min(1200px, calc(100% - 36px)); margin: 0 auto 50px; }
+.grupo { grid-column: 1 / -1; margin: 18px 0 0; padding: 12px 18px; border-radius: 15px; background: var(--navy); color: white; text-align: center; font-size: 1.8rem; box-shadow: 0 4px 0 var(--gold); }
+.tarjeta { position: relative; overflow: hidden; padding: 10px; border: 4px solid #e3bd5c; border-radius: 19px; background: linear-gradient(145deg, #fff9da, #f4edc8 50%, #e6f5f2); box-shadow: 0 8px 18px #102b4e1c, inset 0 0 0 2px #fffdf0; transition: transform .2s, box-shadow .2s; }
+.tarjeta::after { content: '✦'; position: absolute; top: 12px; right: 15px; color: white; font-size: 1.25rem; text-shadow: 0 1px 5px #102b4e; }
+.tarjeta:hover { transform: translateY(-5px) rotate(.4deg); box-shadow: 0 0 0 3px #f8df88, 0 0 25px #e9bd5caa, 0 16px 26px #102b4e25; }
+.tarjeta > img { display: block; width: 100%; height: 190px; border: 3px solid white; border-radius: 11px; object-fit: cover; box-shadow: 0 2px 7px #102b4e25; }
+.tarjeta-cuerpo { margin-top: 9px; padding: 11px 13px; border: 1px solid #c8d5ad; border-radius: 12px; background: #fffdf1d9; }
+.tarjeta-cuerpo h3 { margin: 0 0 2px; color: #174c68; font-size: 1.35rem; line-height: 1.05; }
+.tarjeta-cuerpo p { margin: 6px 0; font-size: .94rem; line-height: 1.42; }
+.tarjeta-cuerpo .cientifico { color: #6b6472; }
+.tarjeta-cuerpo .clase { display: inline-block; padding: 3px 9px; border-radius: 999px; background: #d8eff1; color: #14566d; font-size: .82rem; font-weight: 700; }
+.tarjeta-cuerpo .dato { padding-top: 7px; border-top: 1px dashed #d4b86b; }
+
+/* Carta navideña */
+body:has(.carta) { padding-bottom: 35px; background: radial-gradient(ellipse at top, #fff3d8, transparent 55%), #eaf4f3; }
+body:has(.carta) > img { display: block; width: min(300px, 60vw); height: 155px; margin: 20px auto 8px; border: 7px solid #fffaf0; border-radius: 50% 50% 18px 18px; object-fit: cover; box-shadow: 0 0 0 2px var(--gold), var(--shadow); }
+body:has(.carta) > header { text-align: center; }
+body:has(.carta) > header h1 { margin: 12px 12px 18px; color: var(--red); font: 700 clamp(1.8rem, 4.5vw, 3.2rem)/1.05 'Kalam', cursive; }
+.carta { position: relative; width: min(1000px, calc(100% - 36px)); margin: 0 auto; padding: clamp(22px, 4vw, 46px); border: 2px solid #d9b768; border-radius: 8px 26px 8px 26px; background: repeating-linear-gradient(0deg, #fffaf0, #fffaf0 31px, #f1e8d6 32px); box-shadow: 0 0 0 7px #fffaf0, 0 0 0 9px #d9b768, var(--shadow); }
+.carta::before { content: '❄  ✦  ❄'; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); color: var(--green); letter-spacing: .7em; white-space: nowrap; }
+.carta p { margin: 14px 0 18px; color: #374357; font: 400 clamp(1rem, 1.35vw, 1.14rem)/1.72 'Kalam', cursive; }
+.carta img { display: block; width: min(100%, 760px); height: clamp(130px, 20vw, 220px); margin: 20px auto 0; border: 6px solid white; border-radius: 16px; object-fit: cover; box-shadow: 0 0 0 2px var(--gold), 0 8px 20px #102b4e1c; }
+
+@media (max-width: 850px) {
+  .catalogo { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .principal { grid-template-columns: 1.15fr .85fr; }
+  .img-per img { height: 250px; }
+}
+@media (max-width: 600px) {
+  .navegador { width: calc(100% - 20px); padding: 8px 10px; }
+  .navegador ul { gap: 0; }
+  .navegador li a { padding: 7px 8px; font-size: .9rem; }
+  .logo { width: 37px; height: 37px; flex-basis: 37px; }
+  .navidad { min-height: calc(100svh - 74px); width: calc(100% - 16px); padding: 25px 10px 95px; gap: 24px; }
+  .navidad h1 { font-size: clamp(2.65rem, 13vw, 4.6rem); }
+  .navidad button { min-width: 0; margin: 4px; }
+  .navidad button a { padding: 9px 14px; font-size: .98rem; }
+  .navidad img { right: 5%; bottom: 2%; width: 108px; max-height: 23%; }
+  .principal { grid-template-columns: 1fr; gap: 22px; width: calc(100% - 22px); margin-top: 18px; padding: 24px; text-align: center; }
+  .img-per { width: 205px; }
+  .img-per img { height: 205px; }
+  .catalogo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: calc(100% - 22px); }
+  .tarjeta-foto { padding: 6px; }
+  .encabezado, .tarjetas { width: calc(100% - 22px); }
+  .tarjetas { grid-template-columns: 1fr; gap: 16px; }
+  .tarjeta > img { height: 210px; }
+  .grupo { font-size: 1.5rem; }
+  .carta { width: calc(100% - 30px); padding: 25px 19px; }
+  .carta p { line-height: 1.58; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+
+/* Control para alternar el tema */
+.boton-tema {
+  display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 7px;
+  padding: 8px 13px; border: 1px solid #a9d8e2; border-radius: 999px;
+  background: #d9f3f6; color: #08395f; font: 700 .92rem 'Baloo 2', sans-serif;
+  box-shadow: 0 3px 0 #a5d5df; cursor: pointer; transition: transform .2s, background .2s;
+}
+.boton-tema:hover { transform: translateY(-2px); background: #c2eaf0; }
+.boton-tema .icono-tema { font-size: 1.15rem; line-height: 1; }
+
+/* Noche marina: aguas profundas, reflejos de luna y luces de plancton */
+html[data-theme="night"] { color-scheme: dark; }
+html[data-theme="night"] body {
+  color: #e2f3fa;
+  background: radial-gradient(ellipse at 12% 8%, #164a69 0, transparent 38%),
+              radial-gradient(ellipse at 90% 20%, #123e54 0, transparent 32%),
+              linear-gradient(160deg, #06192f, #0a2945 58%, #0c3447);
+}
+html[data-theme="night"] .navegador { border-color: #5d97a6; background: #09243bea; box-shadow: 0 7px 24px #020e1c88; }
+html[data-theme="night"] .navegador li a { color: #d8eff7; }
+html[data-theme="night"] .navegador li a:hover { color: #061d32; background: #84d6dc; }
+html[data-theme="night"] .logo { background: #167e9b; }
+html[data-theme="night"] .boton-tema { border-color: #79c8d2; background: #123f5b; color: #e7f9fc; box-shadow: 0 3px 0 #071a2e; }
+html[data-theme="night"] .boton-tema:hover { background: #1c5a75; }
+html[data-theme="night"] .navidad::before { border-color: #3e8094; background: linear-gradient(180deg, #123b59e8, #0c3046e8); box-shadow: 0 14px 34px #020d1b88; }
+html[data-theme="night"] .navidad h1 { color: #e7f8ff; text-shadow: 0 4px 0 #147997, 0 8px 0 #05172c, 0 0 26px #7de2e899; -webkit-text-stroke-color: #a8e6ee; }
+html[data-theme="night"] .navidad button, html[data-theme="night"] .navidad button:nth-of-type(2) { background: #116986; box-shadow: 0 5px 0 #073e58, 0 10px 18px #020d1b88; }
+html[data-theme="night"] .navidad button:nth-of-type(3) { background: #a63f55; box-shadow: 0 5px 0 #68273a, 0 10px 18px #020d1b88; }
+html[data-theme="night"] .navidad img { border-color: #c6f4f4; box-shadow: 0 0 0 2px #55c0d2, 0 12px 28px #020d1b99; }
+html[data-theme="night"] .principal, html[data-theme="night"] .encabezado { border-color: #397188; background: linear-gradient(130deg, #103953, #0c3047 65%, #123b4b); box-shadow: 0 14px 34px #020d1b99; }
+html[data-theme="night"] .prin-contenido h1, html[data-theme="night"] .encabezado h1, html[data-theme="night"] body:has(.principal) h2 { color: #d9f6fc; }
+html[data-theme="night"] .contenido, html[data-theme="night"] .catalogo-1 { color: #8ce2e7; }
+html[data-theme="night"] .prin-contenido p, html[data-theme="night"] .encabezado p { color: #d1e7ee; }
+html[data-theme="night"] .boton { background: #14748b; box-shadow: 0 4px 0 #08475f; }
+html[data-theme="night"] .boton:hover { background: #b74757; }
+html[data-theme="night"] .img-per { background: #103f56; }
+html[data-theme="night"] .tarjeta-foto { background: linear-gradient(145deg, #806c4d, #4b493d); border-color: #b79e6e; box-shadow: 0 8px 18px #020d1b99, inset 0 0 0 2px #b79e6e; }
+html[data-theme="night"] .tarjeta-foto img { border-color: #9b875e; }
+html[data-theme="night"] .tarjeta-foto:hover { box-shadow: 0 0 0 3px #55c0d2, 0 0 30px #51bdd088, 0 16px 26px #020d1b99; }
+html[data-theme="night"] .grupo { background: linear-gradient(90deg, #061e3b, #075e7c, #093d57); color: #e9fbff; }
+html[data-theme="night"] .tarjeta { border-color: #45a7bd; background: linear-gradient(145deg, #164b65, #103b57 52%, #12465a); box-shadow: 0 8px 18px #020d1b99, inset 0 0 0 2px #286780; }
+html[data-theme="night"] .tarjeta > img { border-color: #8acbd5; }
+html[data-theme="night"] .tarjeta-cuerpo { border-color: #39788b; background: #0b2b43eF; }
+html[data-theme="night"] .tarjeta-cuerpo h3 { color: #a8edf0; }
+html[data-theme="night"] .tarjeta-cuerpo p, html[data-theme="night"] .tarjeta-cuerpo .cientifico { color: #d5e8ed; }
+html[data-theme="night"] .tarjeta-cuerpo .clase { background: #18566c; color: #c9f4f4; }
+html[data-theme="night"] .tarjeta-cuerpo .dato { border-color: #448293; }
+html[data-theme="night"] body:has(.carta) > header h1 { color: #b5edf0; }
+html[data-theme="night"] body:has(.carta) > img { border-color: #bfeef1; }
+html[data-theme="night"] .carta { border-color: #579bab; background: repeating-linear-gradient(0deg, #102e43, #102e43 31px, #143950 32px); box-shadow: 0 0 0 7px #0b263d, 0 0 0 9px #579bab, 0 14px 34px #020d1b99; }
+html[data-theme="night"] .carta::before { color: #8be0e4; }
+html[data-theme="night"] .carta p { color: #deedf0; }
+html[data-theme="night"] .carta img { border-color: #bfeef1; }
+html[data-theme="night"] .visor-foto { background: #020c19ed; }
+html[data-theme="night"] .visor-cerrar { background: #116986; }
+html[data-theme="night"] .Dibujo { color: #8ce2e7; }
+
+@media (max-width: 600px) {
+  .navegador { flex-wrap: wrap; justify-content: center; }
+  .boton-tema { padding: 6px 10px; }
+}
+
+/* Botón flotante para volver al inicio de la página */
+.volver-arriba {
+  position: fixed; z-index: 15; right: 24px; bottom: 24px; display: grid; place-items: center;
+  width: 54px; height: 54px; border: 2px solid #d5f6fa; border-radius: 50%;
+  background: linear-gradient(145deg, #0c88a2, #075273); color: white;
+  font: 700 2rem/1 'Baloo 2', sans-serif; box-shadow: 0 5px 0 #06334d, 0 9px 22px #06284455;
+  opacity: 0; visibility: hidden; transform: translateY(12px); cursor: pointer;
+  transition: opacity .22s, transform .22s, visibility .22s, filter .2s;
+}
+.volver-arriba.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.volver-arriba:hover { filter: brightness(1.2); transform: translateY(-3px); }
+html[data-theme="night"] .volver-arriba { border-color: #9ce8ed; background: linear-gradient(145deg, #19a2b4, #096b90); box-shadow: 0 5px 0 #041b32, 0 0 22px #36c3d266; }
+@media (max-width: 600px) { .volver-arriba { right: 16px; bottom: 16px; width: 48px; height: 48px; } }
+
+/* Prioridad visual: océano y ballenas; Navidad y Snoopy como detalles. */
+:root {
+  --navy: #082d55;
+  --ocean: #087f9d;
+  --ice: #d9f4f7;
+  --cream: #f2fbfc;
+  --red: #c34555;
+  --green: #16738a;
+  --gold: #d7b866;
+  --ink: #12344d;
+  --shadow: 0 14px 34px #082d5528;
+}
+body {
+  background: radial-gradient(ellipse at 12% 8%, #caedf4 0, transparent 36%),
+              radial-gradient(ellipse at 88% 20%, #d9f5f1 0, transparent 32%),
+              linear-gradient(160deg, #eaf8fb, #d9edf5 55%, #f2f8f6);
+}
+.navegador { background: #eaf8f5ed; border-color: #ffffff; }
+.logo { background: var(--ocean); box-shadow: 0 3px 0 #07566c; }
+
+/* Portada: botones en una fila e imagen grande abajo. */
+.navidad { display: grid; grid-template-columns: repeat(3, max-content); grid-auto-rows: max-content; align-content: space-between; justify-content: center; gap: clamp(12px, 2.5vh, 22px); padding-top: clamp(25px, 5vh, 48px); }
+.navidad::before { inset: 3% 4%; border-radius: 42% 42% 38px 38px; background: linear-gradient(180deg, #d9f3f8e8, #f1fbf8e8); }
+.navidad h1 { color: var(--navy); text-shadow: 0 4px 0 #8fd1e2, 0 8px 0 #ffffff80, 0 14px 25px #082d5521; -webkit-text-stroke: 1px #f3fbff; }
+.navidad h1, .navidad img { grid-column: 1 / -1; }
+.navidad button, .navidad button:nth-of-type(2), .navidad button:nth-of-type(3) { background: var(--ocean); box-shadow: 0 5px 0 #07556d, 0 10px 18px #082d5524; }
+.navidad button:nth-of-type(2) { background: #176b87; }
+.navidad button:nth-of-type(3) { background: #bd4959; box-shadow: 0 5px 0 #873543, 0 10px 18px #082d5524; }
+.navidad > button { flex: 0 0 auto; }
+.navidad img { position: relative; inset: auto; display: block; width: min(78vw, 580px); max-width: 100%; max-height: 44vh; height: min(34vh, 260px); margin: auto auto 0; object-fit: cover; border: 8px solid #f5fcff; border-radius: 28px; box-shadow: 0 0 0 2px #73bbcd, 0 12px 28px #082d5533; transform: none; }
+
+/* Museo submarino: madera envejecida, luz azul y retratos completos en su marco. */
+.principal { background: linear-gradient(135deg, #d6f0f4, #e8f7f5); border-color: #b8dce5; }
+.prin-contenido h1 { color: #08395f; }
+.contenido { color: #087f9d; }
+.img-per { width: min(100%, 310px); padding: 12px; border: 10px ridge #98754d; outline: 3px solid #d5b777; border-radius: 16px; background: linear-gradient(145deg, #c4e9ef, #f0dfb5); box-shadow: 0 10px 26px #082d5545, inset 0 0 0 3px #c9aa73; transform: rotate(0); }
+.img-per img { width: 100%; height: 300px; border: 3px solid #e5d1a4; border-radius: 7px; object-fit: cover; object-position: center; }
+.catalogo { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.catalogo-1 { color: #176b87; }
+.tarjeta-foto { padding: 9px; border: 8px ridge #96734c; border-radius: 8px; background: linear-gradient(145deg, #d6c092, #8e704d); box-shadow: 0 8px 18px #082d5535, inset 0 0 0 2px #d5bf8e; }
+.tarjeta-foto img { aspect-ratio: 1 / 1.05; border: 4px solid #c6ad7a; border-radius: 3px; }
+.tarjeta-foto:hover { border-color: #c8a960; box-shadow: 0 0 0 3px #95deea, 0 0 30px #51bdd088, 0 16px 26px #082d5540; }
+
+/* Colección de ballenas con marinos azules y acentos festivos discretos. */
+.encabezado { border-color: #b8e1e9; background: linear-gradient(135deg, #bfeaf2, #e5f8f7 62%, #f1f8f4); }
+.encabezado h1 { color: #06365e; }
+.grupo { background: linear-gradient(90deg, #07345f, #087f9d, #07566e); box-shadow: 0 4px 0 #7bbdca; }
+.tarjeta { border-color: #64b7cc; background: linear-gradient(145deg, #d6f5f8, #b7e5ed 52%, #eaf7f4); box-shadow: 0 8px 18px #082d5525, inset 0 0 0 2px #effcff; }
+.tarjeta-cuerpo { border-color: #a8d3dc; background: #f4fcfbe8; }
+.tarjeta-cuerpo h3 { color: #075676; }
+.tarjeta-cuerpo .clase { background: #c6edf2; color: #07566e; }
+.tarjeta-cuerpo .dato { border-color: #9ccbd3; }
+
+/* Carta en tonos marinos, con las dos ilustraciones en formato horizontal. */
+body:has(.carta) { background: radial-gradient(ellipse at top, #cdeef4, transparent 55%), #e8f5f7; }
+body:has(.carta) > img { width: min(620px, calc(100% - 50px)); height: clamp(145px, 24vw, 230px); border-color: #f3fbff; border-radius: 20px; object-fit: cover; box-shadow: 0 0 0 2px #68b9ca, var(--shadow); }
+body:has(.carta) > header h1 { color: #0a5c7b; }
+.carta { border-color: #70b8c5; background: repeating-linear-gradient(0deg, #f3fbfb, #f3fbfb 31px, #dceff1 32px); box-shadow: 0 0 0 7px #effafa, 0 0 0 9px #70b8c5, var(--shadow); }
+.carta::before { color: #11728b; }
+.carta p { color: #274459; }
+.carta img { border-color: #f4fcff; box-shadow: 0 0 0 2px #68b9ca, 0 8px 20px #082d5528; }
+
+/* Lightbox accesible para abrir cada retrato a tamaño grande. */
+.visor-foto { position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; padding: 24px; background: #031a2de8; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+.visor-foto.abierto { opacity: 1; visibility: visible; }
+.visor-contenido > img { display: block; max-width: min(92vw, 1050px); max-height: 88vh; border: 9px ridge #b4945d; border-radius: 8px; object-fit: contain; box-shadow: 0 0 0 3px #d2f1f5, 0 18px 60px #0009; }
+.tarjetas .tarjeta, .imagenCentral, .catalogo .tarjeta-foto img { cursor: zoom-in; }
+.visor-contenido { display: grid; place-items: center; max-width: 94vw; max-height: 90vh; }
+.visor-tarjeta .visor-contenido { overflow: auto; padding: 12px; }
+.visor-tarjeta .tarjeta { width: min(86vw, 520px); max-height: 86vh; overflow-y: auto; cursor: default; transform: none; }
+.visor-tarjeta .tarjeta:hover { transform: none; }
+.visor-cerrar { position: absolute; top: 18px; right: 22px; width: 48px; height: 48px; border: 2px solid #e4faff; border-radius: 50%; background: #087f9d; color: white; font-size: 1.7rem; cursor: pointer; }
+body.foto-abierta { overflow: hidden; }
+
+@media (max-width: 850px) {
+  .catalogo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .navidad { padding-bottom: 16px; gap: 15px 6px; }
+  .navidad > button { margin: 0 2px; }
+  .navidad button a { padding: 9px 12px; }
+  .navidad img { width: min(90vw, 560px); height: min(34vh, 230px); max-height: 34vh; margin-top: auto; }
+  .catalogo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .img-per { width: min(82vw, 280px); }
+  .img-per img { height: 250px; }
+  body:has(.carta) > img { width: calc(100% - 40px); height: 150px; }
+}
