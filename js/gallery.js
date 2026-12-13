@@ -44,6 +44,11 @@
       openCard(whaleCard);
       return;
     }
+    const letterImage = event.target.closest('.carta img, body > img');
+    if (letterImage && document.querySelector('.carta')) {
+      openImage(letterImage);
+      return;
+    }
     const centralImage = event.target.closest('.imagenCentral');
     if (centralImage) openImage(centralImage);
   });

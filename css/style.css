@@ -312,7 +312,7 @@ body:has(.carta) > header h1 { color: #0a5c7b; }
 .visor-foto { position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; padding: 24px; background: #031a2de8; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
 .visor-foto.abierto { opacity: 1; visibility: visible; }
 .visor-contenido > img { display: block; max-width: min(92vw, 1050px); max-height: 88vh; border: 9px ridge #b4945d; border-radius: 8px; object-fit: contain; box-shadow: 0 0 0 3px #d2f1f5, 0 18px 60px #0009; }
-.tarjetas .tarjeta, .imagenCentral, .catalogo .tarjeta-foto img { cursor: zoom-in; }
+.tarjetas .tarjeta, .imagenCentral, .catalogo .tarjeta-foto img, .carta img, body:has(.carta) > img { cursor: zoom-in; }
 .visor-contenido { display: grid; place-items: center; max-width: 94vw; max-height: 90vh; }
 .visor-tarjeta .visor-contenido { overflow: auto; padding: 12px; }
 .visor-tarjeta .tarjeta { width: min(86vw, 520px); max-height: 86vh; overflow-y: auto; cursor: default; transform: none; }
